@@ -258,7 +258,7 @@ function sessions(){
  <div class="dhead">${icon('cal')}<div><span class="tag">اختياري</span><h1>جلسات متاحة للحضور</h1></div></div>
  ${OPT.map(([i,list])=>`<div class="sec"><h2>${days[i].n} · ${days[i].d}</h2>${list.map(o=>`<div class="opt"><div class="tm" dir="ltr" style="text-align:right">${o[0]}</div><h3>${esc(o[1])}</h3><p>${esc(o[2])}</p></div>`).join('')}</div>`).join('')}</div>`;
 }
-let ok=false;try{ok=localStorage.getItem('df26')==='1'}catch(e){}
+let ok=true;
 function lock(){
  app.innerHTML=`<div class="view lock"><img class="logo" src="logo.png" alt="منتدى الدوحة"><h1>مشاركة المركز في منتدى الدوحة 2026</h1>
  <form id="lf" class="sec"><label for="pc">رمز الدخول</label><input id="pc" type="password" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr"><button type="submit">دخول</button><p id="le" role="alert"></p></form></div>`;
