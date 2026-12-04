@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منتدى الدوحة">
+<meta name="theme-color" content="#d9eef8">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-512.png">
+<title>منتدى الدوحة 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal delegation programme, calm and exact
+   IDEA: the printed programme card a delegate carries, turned into tappable tiles
+   PICTURE: grid of icon tiles per day — the tiles are the app
+   COLOUR and TYPE: sky-blue ground, white boxes, ECSSR teal; Noto Kufi titles + Plex Arabic
+   LAYOUT: header, day strips with tiles, detail view with large hanging times */
+:root{color-scheme:light dark;
+--bg:light-dark(#dcf0fa,#0c2230);--card:light-dark(#fff,#132f40);--ink:light-dark(#10232d,#e8f3f8);
+--muted:light-dark(#5a6f7a,#9fb8c4);--teal:light-dark(#0b5a6e,#6cc3d8);--line:light-dark(#d5e6ee,#24475a);
+--soft:light-dark(#eef7fb,#183a4d);--gold:light-dark(#9a7b2f,#d9b866)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.35;text-wrap:balance}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px}
+header{margin-bottom:22px}
+.logo{display:block;width:min(240px,62vw);height:auto;background:#fff;border-radius:16px;padding:10px 16px;margin:0 auto 20px}
+.kick{color:var(--teal);font-weight:600;font-size:14px}
+h1{font-size:clamp(26px,6vw,38px);color:var(--teal);margin:4px 0 6px}
+.who{font-weight:600}.sub{color:var(--muted);font-size:14px}
+.meta{margin-top:14px;background:var(--card);border-radius:14px;padding:12px 16px;border-inline-start:4px solid var(--teal);font-size:15px}
+.meta b{display:block}
+.day{margin-top:26px}
+.dayh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.dayh h2{font-size:20px}.dayh span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(11,90,110,.45);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}.tile:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ic{width:56px;height:56px;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--teal)}
+.ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-size:15.5px;line-height:1.45}
+.tile .t{font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:99px;background:var(--soft);color:var(--teal);font-weight:600}
+.tag.star{background:var(--teal);color:var(--card)}
+.extra{margin-top:28px}
+.tile.wide{grid-template-columns:56px 1fr}
+/* detail */
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-weight:600;min-height:44px;padding:0 4px}
+.back:focus-visible{outline:3px solid var(--teal);border-radius:8px}
+.dhead{background:var(--card);border-radius:20px;padding:20px;display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;margin-top:6px}
+.dhead .ic{width:72px;height:72px;border-radius:20px}.dhead .ic svg{width:38px;height:38px}
+.dhead h1{font-size:clamp(22px,5vw,30px);margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+.fact{background:var(--card);border-radius:14px;padding:12px 14px}
+.fact small{display:block;color:var(--muted);font-size:13px}.fact b{font-weight:600}
+.sec{background:var(--card);border-radius:16px;padding:16px 18px;margin-top:12px}
+.sec h2{font-size:17px;color:var(--teal);margin-bottom:8px}
+.sec ul{margin:0;padding-inline-start:20px}.sec li{margin:5px 0}
+.sec p{margin:4px 0}
+.rel a{color:var(--teal);font-weight:600}
+.agenda{list-style:none;padding:0!important;margin:0}
+.agenda li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.agenda li:first-child{border-top:0}
+.agenda .tm{font-weight:600;color:var(--teal);white-space:nowrap;direction:ltr;text-align:end}
+.agenda .who{font-weight:400;font-size:14.5px;color:var(--muted)}
+.opt{border-top:1px solid var(--line);padding:12px 0}.opt:first-of-type{border-top:0}
+.opt .tm{color:var(--teal);font-weight:600;white-space:nowrap}
+.opt h3{font-size:15.5px;margin:2px 0}
+.opt p{font-size:14.5px;color:var(--muted);margin:3px 0}
+.note{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
+.mat{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--teal);color:var(--card);font-weight:600;font-size:14.5px;border-radius:12px;padding:9px 14px;min-height:44px;box-sizing:border-box}
+.mat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mat:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile h3 .mk{display:inline-grid;place-items:center;vertical-align:-4px;margin-inline-start:6px;color:var(--teal)}
+.tile h3 .mk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.en{direction:ltr;text-align:left;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.en h2{font-family:inherit}.en .lead{font-size:17px;font-weight:600}
+.en ul ul{margin-top:4px}.en .eyebrow{font-size:13px;color:var(--muted);font-weight:600}
+.en .ttl{font-size:clamp(21px,4.6vw,27px);color:var(--teal);font-family:inherit;line-height:1.3;margin:4px 0}
+.bio{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
+.bio img{width:104px;height:138px;object-fit:cover;border-radius:14px;display:block}
+.bio b{font-size:17px}.bio .en2{text-align:right;color:var(--muted);font-size:14.5px}.bio .who2{font-size:14.5px}
+.lock{text-align:center;padding-top:8vh}.lock h1{font-size:22px;margin-bottom:18px}
+.lock form{max-width:320px;margin:0 auto;display:grid;gap:10px}
+.lock label{font-weight:600}
+.lock input{font:600 22px/1 inherit;letter-spacing:.3em;text-align:center;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);min-height:50px}
+.lock input:focus{outline:3px solid var(--teal);outline-offset:1px}
+.lock button{font:600 16px/1 inherit;font-family:inherit;min-height:48px;border:0;border-radius:12px;background:var(--teal);color:var(--card);cursor:pointer}
+.lock #le{color:light-dark(#b3261e,#ff9a92);font-size:14px;margin:0;min-height:1.4em}
+.view{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.tile{transition:none}}
+@media(max-width:520px){.agenda li{grid-template-columns:1fr;gap:2px}.agenda .tm{text-align:start}.dhead{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><h1>منتدى الدوحة 2026</h1></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-gulf" viewBox="0 0 32 32"><circle cx="16" cy="11" r="4.5"/><path d="M16 3v2M8.5 6.5l1.4 1.4M23.5 6.5l-1.4 1.4M5 11h2M25 11h2"/><path d="M3 19c2.2 0 2.2-1.6 4.4-1.6S9.6 19 11.8 19s2.2-1.6 4.4-1.6 2.2 1.6 4.4 1.6 2.2-1.6 4.4-1.6S27.2 19 29 19"/><path d="M3 25c2.2 0 2.2-1.6 4.4-1.6S9.6 25 11.8 25s2.2-1.6 4.4-1.6 2.2 1.6 4.4 1.6 2.2-1.6 4.4-1.6S27.2 25 29 25"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="15" rx="4"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0M16 23v5M11 28h10"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 32 32"><path d="M3 12l5-3 4 1.5L16 9l4.5 1.6L24 9l5 3"/><path d="M8 9v9l6 6c1 1 2.4 1 3.4 0l5.6-5.6V9"/><path d="M12.5 18l2.5 2.5M15 15.5l3.5 3.5M17.5 13l3.5 3.5"/></symbol>
+ <symbol id="i-dove" viewBox="0 0 32 32"><path d="M5 20c4 0 7-1.5 9-4.5 1.6-2.4 3-5.5 6.5-5.5 2.8 0 4.5 2 4.5 2l3 .5-3 2c0 6-5 10-11 10-4 0-7-1.8-9-4.5z"/><path d="M14 15.5C12 10 8 7 4 7c.5 5 3.5 8.5 8 9.5"/><circle cx="22" cy="12.6" r=".5" fill="currentColor"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 32 32"><path d="M16 4v22M9 28h14M6 9h20M11 6.5l5-2.5 5 2.5"/><path d="M6 9l-3.5 8a3.5 3.5 0 0 0 7 0z"/><path d="M26 9l-3.5 8a3.5 3.5 0 0 0 7 0z"/></symbol>
+ <symbol id="i-round" viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="9" ry="5"/><circle cx="16" cy="6.5" r="2.3"/><circle cx="4.5" cy="12" r="2.3"/><circle cx="27.5" cy="12" r="2.3"/><circle cx="6" cy="25" r="2.3"/><circle cx="26" cy="25" r="2.3"/><circle cx="16" cy="28" r="2.3"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 32 32"><path d="M4 4v24h24"/><path d="M9 22v-5M14.5 22V12M20 22v-8M25.5 22V8"/><path d="M8 13l6-5 5 3 7-6"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6"/><path d="M9 17h3M15 17h3M21 17h2M9 22h3M15 22h3"/></symbol>
+ <symbol id="i-dine" viewBox="0 0 32 32"><circle cx="16" cy="17" r="8"/><circle cx="16" cy="17" r="4.5"/><path d="M4 5v6a2 2 0 0 0 2 2v15M6 5v6M8 5v6a2 2 0 0 1-2 2"/><path d="M28 28V5c-2.5 1.5-3.5 4-3.5 8h3.5"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 32 32"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7M12 16h10M12 20.5h10M12 25h6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+<script>
+{
+const HQ='فندق شيراتون جراند الدوحة';
+const days=[
+ {n:'اليوم الأول',d:'السبت 5 ديسمبر'},
+ {n:'اليوم الثاني',d:'الأحد 6 ديسمبر'},
+ {n:'اليوم الثالث',d:'الاثنين 7 ديسمبر'}];
+const P=[
+ {id:'gulf',day:0,ic:'gulf',t:'13:00 – 14:15',title:'الخليج بعد الأزمات',type:'غداء حواري مغلق',place:'قاعة شاهين 3، '+HQ,
+  secs:[['الترتيبات',['الانتقال إلى قاعة شاهين 3 الساعة 12:45.','بعد الغداء مباشرة (14:15) الانتقال إلى قاعة الريان والاستعداد للمشاركة متحدثًا.']]],
+  rel:['iran']},
+ {id:'iran',day:0,ic:'mic',star:1,mat:'iran-points',t:'14:30 – 15:15',title:'نقطة التحوّل وحرب إيران: شراكة أمنية متجددة بين أوروبا ودول الخليج',type:'متحدث',place:'قاعة الريان، '+HQ,
+  secs:[
+   ['المتحدثون',['سعادة الدكتور سلطان محمد النعيمي، المدير العام لمركز الإمارات للدراسات والبحوث الاستراتيجية','سعادة الدكتور ماجد الأنصاري، مستشار رئيس مجلس الوزراء والمتحدث الرسمي باسم وزارة الخارجية في دولة قطر، ورئيس مركز بحوث السياسات الدولية','سعادة دييغو مارتينيث بيليو، وزير الدولة للشؤون الخارجية والعالمية في إسبانيا','أنغريت كرامب-كارنباور، رئيسة مؤسسة كونراد أديناور، ووزيرة الدفاع الألمانية السابقة']],
+   ['إدارة الجلسة',['نيكولا ميساليا، رئيس الاتصال والمنشورات ومنسق حوارات المتوسط في المعهد الإيطالي للدراسات السياسية الدولية']],
+   ['الشركاء',['مركز بحوث السياسات الدولية','مؤسسة كونراد أديناور','المعهد الإيطالي للدراسات السياسية الدولية','مركز الإمارات للدراسات والبحوث الاستراتيجية']],
+   ['بعد الجلسة',['استراحة في محيط القاعة 15:15.','15:30 – 16:15 جلسة «تعزيز الروابط بين منطقة المحيطين الهندي والهادئ والخليج» في القاعة نفسها، بمشاركة الأمين العام لمجلس التعاون (متاحة للحضور).']]],
+  rel:['ansari','kas','gulf']},
+ {id:'ansari',day:0,ic:'dine',t:'مساءً · قيد التأكيد',st:'عشاء',title:'عشاء مع سعادة الدكتور ماجد الأنصاري',type:'عشاء',place:'المكان قيد التأكيد',
+  secs:[['الصفة',['مستشار رئيس مجلس الوزراء والمتحدث الرسمي باسم وزارة الخارجية في دولة قطر، ورئيس مركز بحوث السياسات الدولية.']],
+   ['صلة بالبرنامج',['يشارك متحدثًا مع سعادته في جلسة «نقطة التحوّل وحرب إيران» (اليوم الأول 14:30)، ومركز بحوث السياسات الدولية شريك فيها.','يتحدث في افتتاح الطاولة المستديرة «أوروبا والعالم الإسلامي» (اليوم الثالث 09:00)، ومركزه شريك في عشاء الوساطة (اليوم الثاني 18:00).']]],
+  rel:['iran','med','round']},
+ {id:'kas',day:1,ic:'hand',
+  bio:{img:'akk.jpg',name:'أنغريت كرامب-كارنباور',en:'Annegret Kramp-Karrenbauer',role:'رئيسة مؤسسة كونراد أديناور',secs:[
+   ['نبذة شخصية',['وُلدت في 9 أغسطس 1962 في مدينة فولكلينغن بولاية سارلاند الألمانية. وهي سياسية ألمانية تولت عددًا من المناصب المحلية والحزبية والحكومية البارزة، منها منصب وزيرة الدفاع الاتحادية.']],
+   ['حياتها العلمية',['درست العلوم السياسية والقانون في جامعتي ترير وساربروكن بألمانيا، وحصلت عام 1990 على درجة الماجستير (ماجيسترا أرتيوم) في العلوم السياسية والقانون العام.']],
+   ['أبرز مناصبها وخبراتها',['1984–2000 و2009–2011: عضو في مجلس مدينة بوتلينغن بولاية سارلاند.','1998: عضو في البرلمان الاتحادي الألماني.','1999–2001: عضو في برلمان ولاية سارلاند.','2000–2011: تولت عددًا من الحقائب الوزارية في حكومة ولاية سارلاند.','2011–2018: رئيسة وزراء ولاية سارلاند.','ديسمبر 2018–يناير 2021: رئيسة حزب الاتحاد الديمقراطي المسيحي الألماني على المستوى الاتحادي.','يوليو 2019–ديسمبر 2021: وزيرة الدفاع الاتحادية الألمانية.','19 ديسمبر 2025: انتُخبت رئيسة للجمعية العمومية لمؤسسة كونراد أديناور، وباشرت مهامها في 1 يناير 2026، خلفًا لنوربرت لامرت.']],
+   ['مواقفها ورؤاها في العلاقات الدولية',['2020: أكدت، في خطاب ألقته في جامعة هلموت شميت بمدينة هامبورج، ضرورة تحمُّل أوروبا قدرًا أكبر من المسؤولية عن دفاعها، مع تأكيد استمرار أهمية حلف شمال الأطلسي والشراكة مع الولايات المتحدة.','تناولت، خلال توليها وزارة الدفاع، قضايا الأمن الأوروبي، وتعزيز القدرات الدفاعية الألمانية، والتعاون عبر الأطلسي.']],
+   ['صلتها بدولة الإمارات العربية المتحدة',['ترأس مؤسسة تربطها علاقات تعاون بمركز الإمارات للدراسات والبحوث الاستراتيجية، من أبرز محطاتها توقيع اتفاق تعاون بين الجانبين عام 2009، قبل توليها رئاسة المؤسسة.']]]},t:'13:00 – 13:25',title:'اجتماع مع وفد مؤسسة كونراد أديناور',type:'اجتماع ثنائي',place:'المكان قيد التأكيد',
+  secs:[['الوفد',['برئاسة أنغريت كرامب-كارنباور، رئيسة المؤسسة ووزيرة الدفاع الألمانية السابقة.']],
+   ['صلة بالبرنامج',['المؤسسة شريك في جلسة «نقطة التحوّل وحرب إيران» التي يتحدث فيها سعادته في اليوم الأول.','جلسة «الثقة من دون معاهدات: أوروبا والخليج خارج إطار التحالفات الرسمية» صباح اليوم نفسه (09:30) تمهّد للاجتماع.']]],
+  rel:['iran','grund']},
+ {id:'grund',day:1,ic:'dove',
+  bio:{img:'grundberg.jpg',name:'سعادة هانس غروندبرغ',en:'H.E. Hans Grundberg',role:'المبعوث الخاص للأمين العام للأمم المتحدة إلى اليمن',secs:[
+   ['نبذة شخصية',['دبلوماسي سويدي، تتركز خبرته المهنية على الشرق الأوسط وتسوية النزاعات والتفاوض والوساطة.','عمل في بعثات دبلوماسية سويدية وأوروبية في القاهرة والقدس وبروكسل.']],
+   ['حياته العلمية',['يحمل ماجستير العلوم في إدارة الأعمال والاقتصاد من كلية ستوكهولم للاقتصاد في السويد.']],
+   ['أبرز المناصب والخبرات',['2009: ترأس مجموعة عمل الشرق الأوسط والخليج في بروكسل خلال الرئاسة السويدية للاتحاد الأوروبي.','2018: كان يرأس قسم الشؤون الخليجية في وزارة الخارجية السويدية خلال استضافة المفاوضات التي أفضت إلى اتفاق ستوكهولم بشأن اليمن.','سبتمبر 2019–سبتمبر 2021: شغل منصب سفير الاتحاد الأوروبي لدى اليمن.','5 سبتمبر 2021: تولى مهامه مبعوثًا خاصًّا للأمين العام للأمم المتحدة إلى اليمن، ويتولى المنصب حاليًّا.']],
+   ['رؤاه ومواقفه من القضايا الدولية',['23 يوليو 2024: أكد في إحاطته أمام مجلس الأمن أهمية توحيد العملة والبنك المركزي اليمني وضمان استقلال القطاع المصرفي عن التدخل السياسي.','15 سبتمبر 2025: أكد في إحاطته أمام مجلس الأمن استمرار الحاجة إلى وقف إطلاق النار على مستوى اليمن وإصلاحات اقتصادية وعملية سياسية شاملة.','2 ديسمبر 2026: أكد في إحاطته أمام مجلس الأمن ضرورة تسوية تفاوضية شاملة تستجيب لتطلعات اليمنيين والمخاوف الأمنية الإقليمية والدولية، بما فيها الأمن البحري.']],
+   ['إسهاماته العلمية والفكرية',['9 مايو 2021: نشر مقالًا بعنوان «أنهكتها الحرب والدمار: كيف كسرت أوروبا حلقتها المفرغة، ولماذا نؤمن بأن اليمن قادر على ذلك»، تناول فيه تجربة السلام الأوروبي ودلالاتها لليمن.','2 إبريل 2023: نشر مقال «عام منذ اتفاق الهدنة: طريق المضي قدمًا»، تناول فيه ارتباط المسارات السياسية والاقتصادية والعسكرية بالتوصل إلى تسوية شاملة.']],
+   ['صلته بدولة الإمارات العربية المتحدة',['أكتوبر 2021: زار دولة الإمارات للمرة الأولى بصفته مبعوثًا أمميًّا، لبحث دعم استئناف الحوار السياسي بين الأطراف اليمنية.','8 فبراير 2024: التقى معالي الدكتور أنور محمد قرقاش، المستشار الدبلوماسي لصاحب السمو رئيس الدولة، في أبوظبي، لبحث الأزمة اليمنية وجهود التوصل إلى حل سياسي مستدام.','10 نوفمبر 2025: التقى في أبوظبي معالي الدكتور أنور محمد قرقاش، ومعالي خليفة شاهين المرر، وزير دولة، ومعالي لانا زكي نسيبة، وزيرة دولة، على هامش مشاركته في النسخة الثانية عشرة من «ملتقى أبوظبي الاستراتيجي» الذي نظمه مركز الإمارات للسياسات.','9 ديسمبر 2025: التقى في الرياض سعادة محمد الزعابي، سفير الدولة لدى اليمن، ضمن لقاءات تناولت التطورات في محافظتي حضرموت والمهرة.','من المقرر أن يعقد سعادة الدكتور سلطان محمد النعيمي، مدير عام مركز الإمارات للدراسات والبحوث الاستراتيجية، اجتماعًا ثنائيًّا معه على هامش أعمال منتدى الدوحة في 6 ديسمبر 2026.']]]},t:'14:00 – 14:30',title:'اجتماع مع سعادة هانس غروندبرغ',type:'اجتماع ثنائي',place:'المكان قيد التأكيد',
+  secs:[['الصفة',['المبعوث الخاص للأمين العام للأمم المتحدة إلى اليمن.']],
+   ['جلسات تمهيدية',['«اليمن والمشهد الإقليمي المتغيّر» — اليوم الثاني 11:30، المجلس أ، بالشراكة مع مركز صنعاء للدراسات الاستراتيجية.','«إطلاق التقرير العالمي للوساطة لعام 2027» — اليوم الأول 16:30، المجلس أ.']],
+   ['بعد الاجتماع',['14:30 مغادرة المنتدى والعودة إلى الفندق، ووقت راحة حتى 17:15.']]],
+  rel:['med']},
+ {id:'med',day:1,ic:'scale',t:'18:00 – 19:30',title:'مستقبل الوساطة في عصر الحروب الممتدة',type:'عشاء حواري مغلق',place:'مطعم نصرت (Et-Nusr)، '+HQ,
+  secs:[['الإطار',['ضمن الحوار الخليجي الإسكندنافي للوساطة.']],
+   ['الشركاء',['منتدى الدوحة','مركز بحوث السياسات الدولية','معهد ستوكهولم الدولي لأبحاث السلام']],
+   ['الترتيبات',['الانتقال إلى مطعم نصرت والاستعداد 17:15 (توقيت تقديري).','اختتام اليوم 19:30 والعودة إلى الفندق.']]],
+  rel:['grund']},
+ {id:'round',day:2,ic:'round',t:'09:00 – 12:00',title:'أوروبا والعالم الإسلامي: بناء شراكات عملية',type:'طاولة مستديرة مغلقة',place:'قاعة سلوى 2، '+HQ,
+  pre:'الوصول 08:30 · آخر موعد للحضور 08:50 · بالشراكة مع مجلس الشرق الأوسط للشؤون الدولية',
+  agenda:[
+   ['09:00–09:20','الافتتاح: أولويات مشتركة لأوروبا والعالم الإسلامي','الدكتور خالد الجابر، المدير التنفيذي لمجلس الشرق الأوسط للشؤون الدولية؛ سعادة الدكتور ماجد الأنصاري، مستشار رئيس مجلس الوزراء والمتحدث الرسمي باسم وزارة الخارجية القطرية'],
+   ['09:20–10:25','الجلسة الأولى: إدارة النزاعات الإقليمية من خلال التعاون بين أوروبا والعالم الإسلامي','سمو الأمير زيد رعد الحسين (المعهد الدولي للسلام)؛ معالي كارل بيلدت (المجلس الأوروبي للعلاقات الخارجية، رئيس وزراء السويد الأسبق)؛ الدكتور جوزيف باحوط (معهد عصام فارس، الجامعة الأمريكية في بيروت)؛ الدكتورة ياسمين فاروق (مجموعة الأزمات الدولية)؛ إيلي جيرانمايه (المجلس الأوروبي للعلاقات الخارجية). إدارة: راشد المهندي'],
+   ['10:25–10:35','استراحة قهوة',''],
+   ['10:35–11:40','الجلسة الثانية: تعزيز الترابط وأمن الطاقة والشراكات الاستراتيجية','الدكتور تشارلز باول (معهد إلكانو الملكي)؛ فيليب دينستبير (مؤسسة كونراد أديناور)؛ مراد يشيل طاش (مؤسسة سيتا)؛ سيد أزمان سيد أحمد نواوي (المعهد الدولي للدراسات الإسلامية المتقدمة، ماليزيا). إدارة: شارلوتا سباري (معهد ستوكهولم الدولي لأبحاث السلام)'],
+   ['11:40–12:00','النقاش الختامي: من الحوار إلى الشراكات العملية','إدارة: راشد المهندي وشارلوتا سباري']],
+  rel:['selcuk']},
+ {id:'selcuk',day:2,ic:'chart',
+  bio:{img:'selcuk.jpg',name:'معالي زهراء زمرد سلجوق',en:'Zehra Zumrut Selcuk',role:'المديرة العامة لمركز الأبحاث الإحصائية والاقتصادية والاجتماعية والتدريب للدول الإسلامية «سيسرك»، ومقرّه أنقرة، منذ 27 مارس 2023',secs:[
+   ['البيانات الشخصية',['وُلدت في أوردو عام 1979 (نحو 47 عامًا).','الجنسية: التركية.','تتحدث اللغتين التركية والإنجليزية.','والدها أتيلا كوتش، النائب السابق عن حزب العدالة والتنمية، ووزير الثقافة والسياحة التركي خلال الفترة 2005–2007.']],
+   ['المؤهلات العلمية',['ماجستير في المحاسبة وإدارة المعلومات من جامعة تكساس في دالاس، بالولايات المتحدة.','شرعت في دراسة الدكتوراه في الاقتصاد بجامعة ميشيغان، بالولايات المتحدة.','بكالوريوس في الاقتصاد بأعلى مراتب الشرف، من جامعة إيهسان دوغراماجي بيلكنت في أنقرة، التي درست فيها بمنحة كاملة.']],
+   ['المسار المهني والدبلوماسي',['يوليو 2018–21 إبريل 2021: وزيرة الأسرة والعمل والخدمات الاجتماعية في الحكومة التركية السادسة والستين.','2007–2018: عملت في «سيسرك» باحثةً، ثم باحثةً أولى، وتولّت إدارة الإحصاء والمعلومات قبل انتقالها إلى الوزارة.','2003–2007: مساعدة باحثة في جامعة تكساس في دالاس.']],
+   ['المناصب والعضويات',['5 مايو 2021–2 يونيو 2023: عضو في مجلس إدارة شركة «كاردمير» للحديد والصلب في تركيا.','مثّلت سابقًا جمعية المرأة والديمقراطية «كاديم» في أنقرة، وشغلت عضوية مجلس إدارة جمعية «أنمو مع الشطرنج».']],
+   ['المشاركات والأنشطة الدولية',['11 نوفمبر 2026: ألقت كلمة افتتاحية في جلسة بشأن سياسات الاقتصاد الدائري، ضمن أعمال مؤتمر الأطراف «كوب 31» في أنطاليا.','5 نوفمبر 2026: بحثت مع الدكتورة رانيا المشاط، وكيلة الأمين العام للأمم المتحدة والأمينة التنفيذية للجنة الاقتصادية والاجتماعية لغربي آسيا «الإسكوا»، فرص التعاون في مجالات الإحصاءات والبحوث وبناء القدرات، على هامش قمة الأمم المتحدة للابتكار في مجال الحوكمة في باكو.','2 نوفمبر 2026: رأست وفد «سيسرك» في الدورة الوزارية الثانية والأربعين للجنة الدائمة للتعاون الاقتصادي والتجاري لمنظمة التعاون الإسلامي «الكومسيك»، في إسطنبول.']],
+   ['الإنجازات والإسهامات المهنية',['أطلقت، خلال توليها المنصب الوزاري، برامج لتعزيز الحماية الاجتماعية، ووسّعت نطاق الحوار مع النقابات والاتحادات العمالية.','أدارت في «سيسرك» مشروعات في مجالات قياس الفقر والتمويل الإسلامي والتعليم وتمكين المرأة وأهداف التنمية المستدامة، وأسهمت في إعداد منشورات إحصائية وبحثية.']],
+   ['الأنشطة واللقاءات الرسمية في دولة الإمارات',['9–11 سبتمبر 2025: شاركت في أبوظبي في جلسة رفيعة المستوى ضمن ورشة عمل إقليمية بشأن تطبيق نظام الحسابات القومية لعام 2025، وإعداد جداول العرض والاستخدام الرقمية في المنطقة العربية.','8 سبتمبر 2025: بحثت في أبوظبي مع نورة السويدي، الأمينة العامة للاتحاد النسائي العام، سبل التعاون في مجالات تمكين المرأة وبناء القدرات وتبادل الخبرات.','17 أكتوبر 2023: بحثت في دبي مع حنان منصور أهلي، مديرة المركز الاتحادي للتنافسية والإحصاء، سبل التعاون في مجالي الإحصاءات الرسمية وبناء القدرات.','16 أكتوبر 2023: ألقت كلمة في أبوظبي خلال جلسة مشتركة نظمها «سيسرك» ومؤتمر الأمم المتحدة للتجارة والتنمية «الأونكتاد»، بشأن إحصاءات الاستثمار الأجنبي المباشر في دول منظمة التعاون الإسلامي، على هامش منتدى الاستثمار العالمي الثامن.']],
+   ['أبرز المواقف والتصريحات الدبلوماسية',['13 نوفمبر 2026: أكدت، خلال مشاركتها في مؤتمر «كوب 31»، أهمية التمويل ونقل التكنولوجيا وتعزيز الشراكات بين الدول الأعضاء في منظمة التعاون الإسلامي؛ لتسريع التحول نحو الطاقة النظيفة.','11 نوفمبر 2026: دعت إلى إدراج كفاءة استخدام الموارد ضمن الأهداف الوطنية، وإتاحة التمويل والتكنولوجيا والمهارات اللازمة لتطبيق سياسات الاقتصاد الدائري.']]]},t:'13:00 – 13:30',title:'اجتماع مع معالي زهراء زمرد سلجوق',type:'اجتماع ثنائي',place:'المكان قيد التأكيد',
+  secs:[['الصفة',['المديرة العامة لمركز الأبحاث الإحصائية والاقتصادية والاجتماعية والتدريب للدول الإسلامية (سيسرك)، ووزيرة الأسرة والعمل والخدمات الاجتماعية السابقة في جمهورية تركيا.']],
+   ['موضوع الاجتماع',['بحث مجالات التعاون المشترك.']],
+   ['بعد الاجتماع',['وقت مرن وراحة، أو اختتام البرنامج.','15:15 – 16:00 جلسة «إعادة التأكيد على المبادئ الأساسية للوساطة من أجل السلام»، قاعة الريان (متاحة للحضور).']]],
+  rel:['round']}];
+const OPT=[
+ [0,[['09:00 – 11:30','حفل الافتتاح','قاعة الدفنة · بالدعوة فقط'],
+  ['11:30 – 11:50','حوار مع معالي سعد بن شريدة الكعبي','قاعة الدفنة · وزير الدولة لشؤون الطاقة، رئيس قطر للطاقة · أمن الطاقة وأسواقها'],
+  ['11:50 – 12:35','كيف يمكن للدول العربية إرساء سلام إقليمي دائم؟','قاعة الدفنة · نواف سلام، أيمن الصفدي، أسعد الشيباني، نبيل فهمي · صلة بأمن الخليج'],
+  ['12:00 – 12:45','القوى المتوسطة والتنافس الأمريكي الصيني: فن عدم الانحياز','قاعة سلوى 3 · ديفيد لامي، سكوت غيلمور'],
+  ['12:00 – 12:45','إحراز تقدم في القضية الفلسطينية: من الأقوال إلى الأفعال','المجلس ج · نيكولاي ملادينوف، شيخ نيانغ، آني أفيتيسيان، اللورد طارق أحمد'],
+  ['11:45 – 12:45','حوكمة الذكاء الاصطناعي في عالم منقسم','قاعة الريان · خالد العناني، ديمة اليحيى، كاي فو لي، جاريد كوهين، هنري وانغ'],
+  ['15:30 – 16:15','تعزيز الروابط بين منطقة المحيطين الهندي والهادئ والخليج','قاعة الريان · جاسم البديوي وآخرون · مباشرة بعد مشاركة سعادته'],
+  ['16:30 – 17:15','إطلاق التقرير العالمي للوساطة لعام 2027','المجلس أ · تمهيد لاجتماع المبعوث الأممي وعشاء الوساطة'],
+  ['16:30 – 17:15','الذكاء الاصطناعي ومستقبل السيادة الوطنية','قاعة سلوى 1 · بالشراكة مع منتدى أستانا الدولي']]],
+ [1,[['09:30 – 10:15','صون مجال الوساطة: حماية الوساطة حين يصبح الوسطاء هدفًا','قاعة الدفنة · محمد الخليفي، إسبن بارث إيده، روزماري دي كارلو، ستيفن دوتي، عبدالقوي يوسف'],
+  ['09:30 – 10:15','الثقة من دون معاهدات: أوروبا والخليج خارج إطار التحالفات الرسمية','قاعة سلوى 1 · صلة باجتماع مؤسسة كونراد'],
+  ['10:20 – 10:35','من صُنّاع الخبر: الرئيس الألماني فرانك فالتر شتاينماير','قاعة الدفنة · الرؤية الألمانية للعلاقات الأوروبية مع المنطقة'],
+  ['10:35 – 11:20','الخليج ما بعد الحرب: الجوار والأمن والطريق إلى الأمام','قاعة الدفنة · لم يُعلن المتحدثون بعد'],
+  ['11:30 – 12:15','اليمن والمشهد الإقليمي المتغيّر','المجلس أ · أفراح الزوبة، تيم ليندركينغ، ماجد المذحجي · تمهيد لاجتماع غروندبرغ'],
+  ['11:30 – 11:50','لقاء مع معالي هاكان فيدان','قاعة الدفنة · الرؤية التركية للتطورات الإقليمية'],
+  ['11:30 – 13:00','النزاع والوساطة في عصر الذكاء الاصطناعي','خيمة المها · بالشراكة مع مركز الدراسات الاستراتيجية والدولية']]],
+ [2,[['15:15 – 16:00','إعادة التأكيد على المبادئ الأساسية للوساطة من أجل السلام','قاعة الريان · لم يُعلن المتحدثون بعد']]]];
+
+const MAT={'iran-points':{of:'iran',
+ head:`<div class="sec en"><div class="eyebrow">PUBLIC PANEL · DAY 1</div><div class="ttl">Turning Point and the Iran War: A Renewed Security Partnership between Europe and the Gulf</div>
+ <p>Saturday, 5 December 2026 · 2:30–3:15 p.m. (Doha time) · Al Rayyan, Sheraton Grand Doha</p>
+ <p><b>Session partners:</b> Center for International Policy Research (CIPR) · Konrad-Adenauer-Stiftung (KAS) · Italian Institute for International Political Studies (ISPI) · Emirates Center for Strategic Studies and Research (ECSSR)</p></div>
+ <div class="sec en"><h2>Session overview</h2><p>The panel asks how Europe and the Gulf can turn shared security interests into a lasting partnership. It considers cooperation on defence capabilities, defence industries and maritime security, alongside the role of Ukraine and the future of U.S. security guarantees.</p></div>`,
+ body:[
+ ['TALKING POINTS','<p class="lead">The Turning Point and the Iran War: A Multifaceted Partnership between the Gulf States and Europe</p><p>5 Dec. 2026</p><h2 style="margin-top:10px">The Gulf\'s Strategic Circles: From Unity of Destiny to the Management of Interests</h2><p>The security equation in the Gulf is shaped by the interaction of three interconnected circles: a Gulf circle founded on the principle of “Unity of Destiny,” and two other circles, regional and international, operating according to the principles of “managing interests and exchanging mutual benefits.”</p>'],
+ ['First: The Gulf Circle','<p>It is based on a shared destiny and stems from the following:</p><ul><li><b>Reinforcing the principle that the stability of each states is essential to the security of the whole:</b> The Iranian attacks following February 2026 demonstrated the unity of the Gulf security theatre and the interconnectedness of the stability of its states (with approximately 7,000 missile and drone attacks directed at the six states, including around 3,000 targeting the United Arab Emirates).</li><li><b>Moving Gulf solidarity from emergency reaction to a proactive institutional system:</b> based on a conscious national interest that recognises that strengthening internal security requires a cohesive system (as demonstrated by the defence ministers\' decision on 10 November 2026 to establish a forward command of the Unified Military Command in Kuwait).</li><li><b>Strengthening Gulf integration to protect shared infrastructure:</b> Supply chains and cyberspace from threats posed by Iran and its allied militias (the UAE-Saudi MOU in October 2026 on electricity grid interconnection, GCC cross-border rail connectivity project, and water, food and cybersecurity).</li><li><b>Keeping pace with escalating hybrid threats through collective action along two parallel tracks:</b> developing national defence industries and capabilities, and leveraging international openness to build diversified defence partnerships (the UAE model with the U.S., Europe and South Korea).</li></ul>'],
+ ['Second: The Regional Circle','<p>It is based on managing regional balances and shared interests, as well as confronting threats, and is guided by the following:</p><ul><li>Unifying Gulf decision-making and regional action based on a shared destiny, managing common interests and regional balances.</li><li>Strengthening joint capabilities to project power and deter threats amid ongoing regional conflicts, most notably:<ul><li>Militarization of maritime chokepoints and threats to maritime security.</li><li>The targeting of centres of key economic hubs and critical infrastructure.</li><li>Adopting economic attrition strategies through the use of low-cost attacks against expensive interception systems (a Shahed-136 drone costs between $20,000 and $50,000, compared with approximately $4 million for a Patriot missile).</li></ul></li><li>Adopt a comprehensive Gulf approach to addressing these threats, alongside expanding shared interests, through the following measures:<ul><li>Strengthening collective defence and deterrence to enhance military readiness at national and Gulf levels (the approval of establishing an advanced headquarters for the Unified Gulf Military Command in Kuwait).</li><li>Keeping channels of communication/ diplomacy open.</li><li>Leveraging economic integration and development partnerships to promote regional stability and shared interests.</li></ul></li></ul>'],
+ ['Third: The International Circle','<p>It is grounded in strategic autonomy and the expansion of partnerships, based on the following:</p><ul><li>Adopting strategic autonomy in managing international relations based on mutual interests and benefits, avoiding exclusive alliances, and balancing relations with Washington, Europe, and emerging powers to safeguard national decision-making and enhance regional influence.</li><li>Leveraging existing institutional frameworks with Europe and NATO, most prominently Istanbul Cooperation Initiative Regional Centre in Kuwait (2017), to move from dialogue and general training to multilateral operational exercises in integrated air defence, mine clearance and port protection.</li><li>Building flexible and responsive maritime coalitions to secure waterways and international trade, overcoming the limitations of traditional international institutions.</li><li>Establishing balanced industrial and technological partnerships with Europe and U.S. to localize expertise and secure defence and digital supply chains amid growing restrictions on advanced technologies.</li><li>Expanding intelligence and security cooperation between the Gulf and Europe to address cross-border threats, disrupt illicit financing networks, and protect cyberspace.</li></ul>'],
+ ['Policy Actions','<ul><li>The most effective and strategically advantageous Gulf–European security partnership would be one built on a bloc-to-bloc approach, rather than primarily on bilateral arrangements. While both approaches are valuable and mutually beneficial, a bloc-to-bloc framework would maximize strategic gains, enhance collective security, and ensure greater policy coherence.</li><li>Such an approach can only materialize when both blocs first achieve internal alignment on two fundamental dimensions: threat perception and collective action. This requires a shared understanding of security threats within each bloc, as well as a common vision regarding the mechanisms, scope, and level of collective action needed to address them.</li></ul>'],
+ ['Conclusion','<ul><li>The Gulf security equation is shaped by the interaction of Gulf, regional, and international dynamics.</li><li>Developing relations between the GCC countries and Europe into a sustainable defence and technological partnership is a structural necessity.</li><li>Such a partnership is essential to safeguarding the security of maritime corridors and ensuring the stability of the international economy and global security.</li></ul>']]}};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(k)=>`<span class="ic"><svg><use href="#i-${k}"/></svg></span>`;
+const tile=p=>`<button class="tile" data-go="${p.id}">${icon(p.ic)}<span><h3>${esc(p.title.split(':')[0])}${p.mat?'<span class="mk" title="مادة مرفقة"><svg><use href="#i-doc"/></svg></span>':''}</h3><div class="t">${p.t} · ${esc(p.type)}</div></span></button>`;
+
+function home(){
+ app.innerHTML=`<div class="view"><header>
+  <img class="logo" src="logo.png" alt="منتدى الدوحة">
+  <div class="kick">إعادة تعريف الثقة العالمية</div>
+  <h1>مشاركة المركز في منتدى الدوحة 2026</h1>
+  <div class="who">سعادة الدكتور سلطان محمد النعيمي</div>
+  <div class="sub">المدير العام لمركز الإمارات للدراسات والبحوث الاستراتيجية</div>
+  <div class="meta"><b>5 – 7 ديسمبر 2026 · الدوحة، دولة قطر</b>${HQ} · جميع الأوقات بتوقيت الدوحة (GMT+3)</div>
+ </header>
+ ${days.map((d,i)=>`<section class="day"><div class="dayh"><h2>${d.n}</h2><span>${d.d}</span></div>
+  <div class="grid">${P.filter(p=>p.day===i).map(tile).join('')}</div></section>`).join('')}
+ <section class="extra"><div class="grid"><button class="tile wide" data-go="sessions">${icon('cal')}<span><h3>جلسات متاحة للحضور</h3><div class="t">الجلسات الاختيارية في الأيام الثلاثة</div></span></button></div></section>
+ <p class="note">المشاركات والاجتماعات المؤكدة وفق برنامج سعادة المدير العام</p></div>`;
+}
+function detail(p){
+ const dd=days[p.day];
+ let body='';
+ if(p.pre) body+=`<div class="sec"><p>${esc(p.pre)}</p></div>`;
+ if(p.agenda) body+=`<div class="sec"><h2>جدول الطاولة المستديرة</h2><ul class="agenda">${p.agenda.map(a=>`<li><span class="tm">${a[0]}</span><span><b>${esc(a[1])}</b>${a[2]?`<div class="who">${esc(a[2])}</div>`:''}</span></li>`).join('')}</ul></div>`;
+ if(p.bio){const b=p.bio;body+=`<div class="sec bio"><img src="${b.img}" alt="${esc(b.name)}"><div><h2>السيرة الذاتية</h2><b>${esc(b.name)}</b><div class="en2" dir="ltr">${esc(b.en)}</div><div class="who2">${esc(b.role)}</div></div></div>`+b.secs.map(x=>`<div class="sec"><h2>${esc(x[0])}</h2><ul>${x[1].map(y=>`<li>${esc(y)}</li>`).join('')}</ul></div>`).join('');}
+ (p.secs||[]).forEach(s=>body+=`<div class="sec"><h2>${esc(s[0])}</h2><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
+ if(p.rel) body+=`<div class="sec rel"><h2>مشاركات ذات صلة</h2><ul>${p.rel.map(r=>{const q=P.find(x=>x.id===r);return `<li><a href="#${q.id}">${esc(q.title.split(':')[0])}</a> — ${days[q.day].n}، ${q.t}</li>`}).join('')}</ul></div>`;
+ app.innerHTML=`<div class="view"><button class="back" data-go=""><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>الرئيسية</button>
+ <div class="dhead">${icon(p.ic)}<div><span class="tag star">${p.st?esc(p.st):'مؤكد · '+esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.mat?`<button class="mat" data-go="${p.mat}"><svg><use href="#i-doc"/></svg>مادة الجلسة: نقاط الحديث</button>`:''}</div></div>
+ <div class="facts"><div class="fact"><small>اليوم</small><b>${dd.n} · ${dd.d}</b></div><div class="fact"><small>الوقت (الدوحة)</small><b dir="${/\d/.test(p.t[0])?'ltr':'rtl'}">${esc(p.t)}</b></div><div class="fact"><small>المكان</small><b>${esc(p.place)}</b></div></div>
+ ${body}</div>`;
+}
+function material(id){
+ const m=MAT[id],p=P.find(x=>x.id===m.of);
+ app.innerHTML=`<div class="view"><button class="back" data-go="${p.id}"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>${esc(p.title.split(':')[0])}</button>
+ <div class="dhead">${icon('doc')}<div><span class="tag star">مادة الجلسة</span><h1>نقاط الحديث</h1></div></div>
+ ${m.head}${m.body.map(b=>`<div class="sec en"><h2>${b[0]}</h2>${b[1]}</div>`).join('')}</div>`;
+}
+function sessions(){
+ app.innerHTML=`<div class="view"><button class="back" data-go=""><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>الرئيسية</button>
+ <div class="dhead">${icon('cal')}<div><span class="tag">اختياري</span><h1>جلسات متاحة للحضور</h1></div></div>
+ ${OPT.map(([i,list])=>`<div class="sec"><h2>${days[i].n} · ${days[i].d}</h2>${list.map(o=>`<div class="opt"><div class="tm" dir="ltr" style="text-align:right">${o[0]}</div><h3>${esc(o[1])}</h3><p>${esc(o[2])}</p></div>`).join('')}</div>`).join('')}</div>`;
+}
+let ok=false;try{ok=localStorage.getItem('df26')==='1'}catch(e){}
+function lock(){
+ app.innerHTML=`<div class="view lock"><img class="logo" src="logo.png" alt="منتدى الدوحة"><h1>مشاركة المركز في منتدى الدوحة 2026</h1>
+ <form id="lf" class="sec"><label for="pc">رمز الدخول</label><input id="pc" type="password" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr"><button type="submit">دخول</button><p id="le" role="alert"></p></form></div>`;
+ const f=document.getElementById('lf'),i=document.getElementById('pc');i.focus();
+ f.addEventListener('submit',e=>{e.preventDefault();
+  if(i.value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))==='5050'){ok=true;try{localStorage.setItem('df26','1')}catch(x){}route();}
+  else{document.getElementById('le').textContent='الرمز غير صحيح';i.value='';i.focus();}});
+}
+function route(){
+ if(!ok)return lock();
+ const h=location.hash.slice(1);
+ const p=P.find(x=>x.id===h);
+ if(p) detail(p); else if(MAT[h]) material(h); else if(h==='sessions') sessions(); else home();
+ window.scrollTo(0,0);
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;location.hash=g;});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
