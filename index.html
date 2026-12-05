@@ -59,7 +59,7 @@ h1{font-size:clamp(26px,6vw,38px);color:var(--teal);margin:4px 0 6px}
 .fact small{display:block;color:var(--muted);font-size:13px}.fact b{font-weight:600}
 .sec{background:var(--card);border-radius:16px;padding:16px 18px;margin-top:12px}
 .sec h2{font-size:17px;color:var(--teal);margin-bottom:8px}
-.sec ul{margin:0;padding-inline-start:20px}.sec li{margin:5px 0}
+.sec ul,.sec ol{margin:0;padding-inline-start:22px}.sec p+p{margin-top:10px}.sec li{margin:5px 0}
 .sec p{margin:4px 0}
 .rel a{color:var(--teal);font-weight:600}
 .agenda{list-style:none;padding:0!important;margin:0}
@@ -128,7 +128,8 @@ const P=[
   secs:[['بعد التوقيع',['12:45 الانتقال إلى قاعة شاهين 3 لحضور الغداء الحواري «الخليج بعد الأزمات» (13:00).']]],
   rel:['gulf','iran']},
  {id:'gulf',day:0,ic:'gulf',t:'13:00 – 14:15',title:'الخليج بعد الأزمات',type:'غداء حواري مغلق',place:'قاعة شاهين 3، '+HQ,
-  secs:[['الترتيبات',['الانتقال إلى قاعة شاهين 3 الساعة 12:45.','بعد الغداء مباشرة (14:15) الانتقال إلى قاعة الريان والاستعداد للمشاركة متحدثًا.']]],
+  txt:[['عن الطاولة المستديرة',['طاولة مستديرة مغلقة: مركز أبحاث السياسات الدولية','الخليج بعد الأزمات: ما الذي غيّرته الأزمات، وما الذي تحمله المرحلة المقبلة لأمن الخليج وصموده ودبلوماسيته؟','تهدف هذه المائدة المستديرة إلى بلورة تقييم خليجي لما أحدثته الأزمات الأخيرة من تحولات. فالحرب على إيران، والهجمات التي استهدفت دول مجلس التعاون الخليجي، وإغلاق مضيق هرمز، تمثل أحدث هذه الأزمات وأكثرها حدة، لكنها تأتي امتدادًا لعقد من الصدمات المتداخلة. ستبحث النقاشات انعكاسات هذه الأزمات على منظومة الأمن والردع، والمرونة الاقتصادية والبنية التحتية، والاستقرار المجتمعي، والنظام الإقليمي، وذلك من خلال استعراض وجهات نظر المؤسسات المشاركة لتقييم تداعيات هذه التطورات على منطقة الخليج.','تهدف هذه المائدة المستديرة إلى إعادة تقييم المسلّمات المتعلقة بأمن دول مجلس التعاون الخليجي، وصادرات الطاقة، والضمانات الأمنية الخارجية، من خلال بحث قضايا الردع والدفاع الجوي والصاروخي، ونقاط الضعف في مسارات الطاقة والموانئ ومحطات تحلية المياه وشبكات الكهرباء وسلاسل الإمداد. كما ستتناول النقاشات العلاقات مع إيران، ومسارح الصراع المترابطة في اليمن والعراق وسوريا ولبنان، وأدوار القوى الخارجية، وجهود الوساطة وخفض التصعيد، إلى جانب قضايا الثقة العامة، والتواصل وقت الأزمات، وقضايا العمال والتركيبة السكانية. وتهدف الجلسة إلى تحديد مجالات واقعية للعمل الخليجي المشترك خلال عام 2027، والاتفاق على سؤالين أو ثلاثة أسئلة بحثية مشتركة، بما يسهم في إعداد ورقة تحليلية مشتركة قبيل انعقاد المنتدى المقبل.']]],
+  secs:[['المحاور',['قراءة الأزمات: ما الذي تغيّر فعليًا؟','الخليج بعد الأزمات: الأمن، والمرونة، والنظام الإقليمي'],1],['المخرجات المتوقعة من غداء العمل',['اعتماد خطة عمل مشتركة لعام 2027، تشمل المشاركات الدولية والأنشطة المشتركة داخل الخليج.','اعتماد المسمى النهائي لرابطة مراكز الفكر الخليجية باللغتين العربية والإنجليزية.','إعداد مخرجات بحثية مشتركة تدعم صنّاع القرار في دول مجلس التعاون الخليجي.'],1],['الترتيبات',['الانتقال إلى قاعة شاهين 3 الساعة 12:45.','بعد الغداء مباشرة (14:15) الانتقال إلى قاعة الريان والاستعداد للمشاركة متحدثًا.']]],
   rel:['iran']},
  {id:'iran',day:0,ic:'mic',star:1,mat:'iran-points',qa:'iran-q1',qa2:'iran-q2',t:'14:30 – 15:15',title:'نقطة التحوّل وحرب إيران: شراكة أمنية متجددة بين أوروبا ودول الخليج',type:'متحدث',place:'قاعة الريان، '+HQ,
   secs:[
@@ -274,7 +275,8 @@ function detail(p){
  if(p.pre) body+=`<div class="sec"><p>${esc(p.pre)}</p></div>`;
  if(p.agenda) body+=`<div class="sec"><h2>جدول الطاولة المستديرة</h2><ul class="agenda">${p.agenda.map(a=>`<li><span class="tm">${a[0]}</span><span><b>${esc(a[1])}</b>${a[2]?`<div class="who">${esc(a[2])}</div>`:''}</span></li>`).join('')}</ul></div>`;
  if(p.bio){const b=p.bio;body+=`<div class="sec bio"><img src="${b.img}" alt="${esc(b.name)}"><div><h2>السيرة الذاتية</h2><b>${esc(b.name)}</b><div class="en2" dir="ltr">${esc(b.en)}</div><div class="who2">${esc(b.role)}</div></div></div>`+b.secs.map(x=>`<div class="sec"><h2>${esc(x[0])}</h2><ul>${x[1].map(y=>`<li>${esc(y)}</li>`).join('')}</ul></div>`).join('');}
- (p.secs||[]).forEach(s=>body+=`<div class="sec"><h2>${esc(s[0])}</h2><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
+ (p.txt||[]).forEach(s=>body+=`<div class="sec"><h2>${esc(s[0])}</h2>${s[1].map((x,i)=>`<p${i<2?' style="font-weight:600"':''}>${esc(x)}</p>`).join('')}</div>`);
+ (p.secs||[]).forEach(s=>{const t=s[2]?'ol':'ul';body+=`<div class="sec"><h2>${esc(s[0])}</h2><${t}>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</${t}></div>`});
  if(p.rel) body+=`<div class="sec rel"><h2>مشاركات ذات صلة</h2><ul>${p.rel.map(r=>{const q=P.find(x=>x.id===r);return `<li><a href="#${q.id}">${esc(q.title.split(':')[0])}</a> — ${days[q.day].n}، ${q.t}</li>`}).join('')}</ul></div>`;
  app.innerHTML=`<div class="view"><button class="back" data-go=""><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>الرئيسية</button>
  <div class="dhead">${icon(p.ic)}<div><span class="tag star">${p.st?esc(p.st):'مؤكد · '+esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.mat?`<button class="mat" data-go="${p.mat}"><svg><use href="#i-doc"/></svg>مادة الجلسة: نقاط الحديث</button>`:''}${p.qa?`<button class="mat" data-go="${p.qa}"><svg><use href="#i-qa"/></svg>جواب السؤال الأول</button>`:''}${p.qa2?`<button class="mat" data-go="${p.qa2}"><svg><use href="#i-qa"/></svg>جواب السؤال الثاني</button>`:''}</div></div>
