@@ -126,7 +126,7 @@ const P=[
  {id:'gulf',day:0,ic:'gulf',t:'13:00 – 14:15',title:'الخليج بعد الأزمات',type:'غداء حواري مغلق',place:'قاعة شاهين 3، '+HQ,
   secs:[['الترتيبات',['الانتقال إلى قاعة شاهين 3 الساعة 12:45.','بعد الغداء مباشرة (14:15) الانتقال إلى قاعة الريان والاستعداد للمشاركة متحدثًا.']]],
   rel:['iran']},
- {id:'iran',day:0,ic:'mic',star:1,mat:'iran-points',qa:'iran-q1',t:'14:30 – 15:15',title:'نقطة التحوّل وحرب إيران: شراكة أمنية متجددة بين أوروبا ودول الخليج',type:'متحدث',place:'قاعة الريان، '+HQ,
+ {id:'iran',day:0,ic:'mic',star:1,mat:'iran-points',qa:'iran-q1',qa2:'iran-q2',t:'14:30 – 15:15',title:'نقطة التحوّل وحرب إيران: شراكة أمنية متجددة بين أوروبا ودول الخليج',type:'متحدث',place:'قاعة الريان، '+HQ,
   secs:[
    ['المتحدثون',['سعادة الدكتور سلطان محمد النعيمي، المدير العام لمركز الإمارات للدراسات والبحوث الاستراتيجية','سعادة الدكتور ماجد الأنصاري، مستشار رئيس مجلس الوزراء والمتحدث الرسمي باسم وزارة الخارجية في دولة قطر، ورئيس مركز بحوث السياسات الدولية','سعادة دييغو مارتينيث بيليو، وزير الدولة للشؤون الخارجية والعالمية في إسبانيا','أنغريت كرامب-كارنباور، رئيسة مؤسسة كونراد أديناور، ووزيرة الدفاع الألمانية السابقة']],
    ['إدارة الجلسة',['نيكولا ميساليا، رئيس الاتصال والمنشورات ومنسق حوارات المتوسط في المعهد الإيطالي للدراسات السياسية الدولية']],
@@ -225,6 +225,14 @@ const MAT={'iran-q1':{of:'iran',tag:'مادة الجلسة',h1:'جواب الس�
 <p>The security threat posed by Iran is not confined to the region; it has global implications.</p>
 <p class="q">So, will Europe continue to wait for the Gulf to act as a unified bloc before taking meaningful action? Or will it wait until the next crisis unfolds in the Bab Al-Mandab Strait?</p>
 </div>`]]},
+'iran-q2':{of:'iran',tag:'مادة الجلسة',h1:'جواب السؤال الثاني',ic:'qa',head:'',
+ body:[['Question 2 · Answer',`<div class="ans">
+<p>Air defence integration is undoubtedly essential. However, the experience of modern warfare has demonstrated that security and defence cooperation must extend across multiple domains.</p>
+<p>These include cyber defence, intelligence cooperation, and the sharing of advanced defence technologies, particularly those related to counter-drone capabilities and the interception of unmanned aerial systems.</p>
+<p>The recent war has also highlighted a fundamental shift in modern warfare: the growing distinction between the impact of military power and the power to influence outcomes.</p>
+<p>It has become increasingly clear that modern militaries are no longer focused solely on expanding their conventional military capabilities. Instead, they are increasingly seeking to enhance their ability to shape outcomes, influence adversaries, and achieve strategic objectives at the lowest possible cost.</p>
+<p>In other words, the future of warfare is not simply about possessing greater military power, but about achieving greater strategic impact with fewer resources and at a lower cost.</p>
+</div>`]]},
 'iran-points':{of:'iran',
  head:`<div class="sec en"><div class="eyebrow">PUBLIC PANEL · DAY 1</div><div class="ttl">Turning Point and the Iran War: A Renewed Security Partnership between Europe and the Gulf</div>
  <p>Saturday, 5 December 2026 · 2:30–3:15 p.m. (Doha time) · Al Rayyan, Sheraton Grand Doha</p>
@@ -265,7 +273,7 @@ function detail(p){
  (p.secs||[]).forEach(s=>body+=`<div class="sec"><h2>${esc(s[0])}</h2><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
  if(p.rel) body+=`<div class="sec rel"><h2>مشاركات ذات صلة</h2><ul>${p.rel.map(r=>{const q=P.find(x=>x.id===r);return `<li><a href="#${q.id}">${esc(q.title.split(':')[0])}</a> — ${days[q.day].n}، ${q.t}</li>`}).join('')}</ul></div>`;
  app.innerHTML=`<div class="view"><button class="back" data-go=""><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>الرئيسية</button>
- <div class="dhead">${icon(p.ic)}<div><span class="tag star">${p.st?esc(p.st):'مؤكد · '+esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.mat?`<button class="mat" data-go="${p.mat}"><svg><use href="#i-doc"/></svg>مادة الجلسة: نقاط الحديث</button>`:''}${p.qa?`<button class="mat" data-go="${p.qa}"><svg><use href="#i-qa"/></svg>جواب السؤال الأول</button>`:''}</div></div>
+ <div class="dhead">${icon(p.ic)}<div><span class="tag star">${p.st?esc(p.st):'مؤكد · '+esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.mat?`<button class="mat" data-go="${p.mat}"><svg><use href="#i-doc"/></svg>مادة الجلسة: نقاط الحديث</button>`:''}${p.qa?`<button class="mat" data-go="${p.qa}"><svg><use href="#i-qa"/></svg>جواب السؤال الأول</button>`:''}${p.qa2?`<button class="mat" data-go="${p.qa2}"><svg><use href="#i-qa"/></svg>جواب السؤال الثاني</button>`:''}</div></div>
  <div class="facts"><div class="fact"><small>اليوم</small><b>${dd.n} · ${dd.d}</b></div><div class="fact"><small>الوقت (الدوحة)</small><b dir="${/\d/.test(p.t[0])?'ltr':'rtl'}">${esc(p.t)}</b></div><div class="fact"><small>المكان</small><b>${esc(p.place)}</b></div></div>
  ${body}</div>`;
 }
