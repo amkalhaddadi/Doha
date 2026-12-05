@@ -75,6 +75,8 @@ h1{font-size:clamp(26px,6vw,38px);color:var(--teal);margin:4px 0 6px}
 .mat{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--teal);color:var(--card);font-weight:600;font-size:14.5px;border-radius:12px;padding:9px 14px;min-height:44px;box-sizing:border-box}
 .mat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mat:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mat{margin-inline-end:8px}
+.en .ans p{margin:0 0 12px;font-size:16.5px;line-height:1.7}.en .ans p.q{font-weight:600;color:var(--teal)}
 .tile h3 .mk{display:inline-grid;place-items:center;vertical-align:-4px;margin-inline-start:6px;color:var(--teal)}
 .tile h3 .mk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .en{direction:ltr;text-align:left;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
@@ -110,6 +112,7 @@ h1{font-size:clamp(26px,6vw,38px);color:var(--teal);margin:4px 0 6px}
  <symbol id="i-cal" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6"/><path d="M9 17h3M15 17h3M21 17h2M9 22h3M15 22h3"/></symbol>
  <symbol id="i-dine" viewBox="0 0 32 32"><circle cx="16" cy="17" r="8"/><circle cx="16" cy="17" r="4.5"/><path d="M4 5v6a2 2 0 0 0 2 2v15M6 5v6M8 5v6a2 2 0 0 1-2 2"/><path d="M28 28V5c-2.5 1.5-3.5 4-3.5 8h3.5"/></symbol>
  <symbol id="i-doc" viewBox="0 0 32 32"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7M12 16h10M12 20.5h10M12 25h6"/></symbol>
+ <symbol id="i-qa" viewBox="0 0 32 32"><path d="M5 6h22v16H15l-6 5v-5H5z"/><path d="M13 12a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8M16 19.3v.2"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 </svg>
 <script>
@@ -123,7 +126,7 @@ const P=[
  {id:'gulf',day:0,ic:'gulf',t:'13:00 – 14:15',title:'الخليج بعد الأزمات',type:'غداء حواري مغلق',place:'قاعة شاهين 3، '+HQ,
   secs:[['الترتيبات',['الانتقال إلى قاعة شاهين 3 الساعة 12:45.','بعد الغداء مباشرة (14:15) الانتقال إلى قاعة الريان والاستعداد للمشاركة متحدثًا.']]],
   rel:['iran']},
- {id:'iran',day:0,ic:'mic',star:1,mat:'iran-points',t:'14:30 – 15:15',title:'نقطة التحوّل وحرب إيران: شراكة أمنية متجددة بين أوروبا ودول الخليج',type:'متحدث',place:'قاعة الريان، '+HQ,
+ {id:'iran',day:0,ic:'mic',star:1,mat:'iran-points',qa:'iran-q1',t:'14:30 – 15:15',title:'نقطة التحوّل وحرب إيران: شراكة أمنية متجددة بين أوروبا ودول الخليج',type:'متحدث',place:'قاعة الريان، '+HQ,
   secs:[
    ['المتحدثون',['سعادة الدكتور سلطان محمد النعيمي، المدير العام لمركز الإمارات للدراسات والبحوث الاستراتيجية','سعادة الدكتور ماجد الأنصاري، مستشار رئيس مجلس الوزراء والمتحدث الرسمي باسم وزارة الخارجية في دولة قطر، ورئيس مركز بحوث السياسات الدولية','سعادة دييغو مارتينيث بيليو، وزير الدولة للشؤون الخارجية والعالمية في إسبانيا','أنغريت كرامب-كارنباور، رئيسة مؤسسة كونراد أديناور، ووزيرة الدفاع الألمانية السابقة']],
    ['إدارة الجلسة',['نيكولا ميساليا، رئيس الاتصال والمنشورات ومنسق حوارات المتوسط في المعهد الإيطالي للدراسات السياسية الدولية']],
@@ -203,7 +206,26 @@ const OPT=[
   ['11:30 – 13:00','النزاع والوساطة في عصر الذكاء الاصطناعي','خيمة المها · بالشراكة مع مركز الدراسات الاستراتيجية والدولية']]],
  [2,[['15:15 – 16:00','إعادة التأكيد على المبادئ الأساسية للوساطة من أجل السلام','قاعة الريان · لم يُعلن المتحدثون بعد']]]];
 
-const MAT={'iran-points':{of:'iran',
+const MAT={'iran-q1':{of:'iran',tag:'مادة الجلسة',h1:'جواب السؤال الأول',ic:'qa',
+ head:`<div class="sec en"><div class="eyebrow">QUESTION 1 · ANSWER</div><div class="ttl">Gulf–European Security Partnership: Shared Interests or a Shared Destiny?</div></div>`,
+ body:[['Answer',`<div class="ans">
+<p>Since we are discussing a renewed security partnership between Europe and the Gulf, and taking the war against Iran as a defining turning point, I think we, as Gulf countries, must be frank: we have failed to act as a unified bloc.</p>
+<p>What we have demonstrated, however, is that we are six sovereign states that has a bloc — the Gulf Cooperation Council (GCC).</p>
+<p class="q">The question, therefore, is whether this reality will encourage Europe to engage more proactively and constructively with the Gulf?</p>
+<p>My second point concerns how Europe defines its strategic interests in our region. If the prevailing European perspective is driven solely by energy supplies, then we have a fundamental problem. Replacing Gulf energy supplies is certainly difficult given their scale, but it is not impossible over time.</p>
+<p>Regional security and stability, however, are of fundamental importance to Europe.</p>
+<p>Let me give you an example. In Syria, during the so-called Arab Spring, the country was exporting approximately 140,000 barrels of oil per day. Europe was able to compensate for that relatively easily. However, it overlooked a far more important dimension: regional stability and its direct implications for European security.</p>
+<p>Differences over how to address the Syrian crisis contributed to the emergence of a political and security vacuum, creating fertile ground for ISIS and other extremist groups. The resulting instability and refugee flows eventually reached Europe. It was only then that Europe truly felt the heat of the situation.</p>
+<p>Coming back to the Gulf, and given the current crisis and the prevailing strategic ambiguity, there is no doubt that engaging with the Gulf as a unified bloc would be easier and more effective.</p>
+<p>But rest assured that all six Gulf countries aspire to security, stability and development, regardless of whether this message is conveyed by one country or collectively by all six.</p>
+<p>When investment opportunities emerged, Europe did not wait for a unified Gulf position before pursuing them. Why, then, should security engagement be any different?</p>
+<p>Yes, a unified Gulf foreign and security policy would be the ideal scenario. However, Europe must take the initiative rather than wait for the emergence of a unified Gulf position.</p>
+<p class="q">Ultimately, the fundamental question is: do we merely share interests, or do we share a destiny?</p>
+<p>And here, I am referring specifically to international challenges, rather than domestic GCC affairs.</p>
+<p>The security threat posed by Iran is not confined to the region; it has global implications.</p>
+<p class="q">So, will Europe continue to wait for the Gulf to act as a unified bloc before taking meaningful action? Or will it wait until the next crisis unfolds in the Bab Al-Mandab Strait?</p>
+</div>`]]},
+'iran-points':{of:'iran',
  head:`<div class="sec en"><div class="eyebrow">PUBLIC PANEL · DAY 1</div><div class="ttl">Turning Point and the Iran War: A Renewed Security Partnership between Europe and the Gulf</div>
  <p>Saturday, 5 December 2026 · 2:30–3:15 p.m. (Doha time) · Al Rayyan, Sheraton Grand Doha</p>
  <p><b>Session partners:</b> Center for International Policy Research (CIPR) · Konrad-Adenauer-Stiftung (KAS) · Italian Institute for International Political Studies (ISPI) · Emirates Center for Strategic Studies and Research (ECSSR)</p></div>
@@ -243,14 +265,14 @@ function detail(p){
  (p.secs||[]).forEach(s=>body+=`<div class="sec"><h2>${esc(s[0])}</h2><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
  if(p.rel) body+=`<div class="sec rel"><h2>مشاركات ذات صلة</h2><ul>${p.rel.map(r=>{const q=P.find(x=>x.id===r);return `<li><a href="#${q.id}">${esc(q.title.split(':')[0])}</a> — ${days[q.day].n}، ${q.t}</li>`}).join('')}</ul></div>`;
  app.innerHTML=`<div class="view"><button class="back" data-go=""><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>الرئيسية</button>
- <div class="dhead">${icon(p.ic)}<div><span class="tag star">${p.st?esc(p.st):'مؤكد · '+esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.mat?`<button class="mat" data-go="${p.mat}"><svg><use href="#i-doc"/></svg>مادة الجلسة: نقاط الحديث</button>`:''}</div></div>
+ <div class="dhead">${icon(p.ic)}<div><span class="tag star">${p.st?esc(p.st):'مؤكد · '+esc(p.type)}</span><h1>${esc(p.title)}</h1>${p.mat?`<button class="mat" data-go="${p.mat}"><svg><use href="#i-doc"/></svg>مادة الجلسة: نقاط الحديث</button>`:''}${p.qa?`<button class="mat" data-go="${p.qa}"><svg><use href="#i-qa"/></svg>جواب السؤال الأول</button>`:''}</div></div>
  <div class="facts"><div class="fact"><small>اليوم</small><b>${dd.n} · ${dd.d}</b></div><div class="fact"><small>الوقت (الدوحة)</small><b dir="${/\d/.test(p.t[0])?'ltr':'rtl'}">${esc(p.t)}</b></div><div class="fact"><small>المكان</small><b>${esc(p.place)}</b></div></div>
  ${body}</div>`;
 }
 function material(id){
  const m=MAT[id],p=P.find(x=>x.id===m.of);
  app.innerHTML=`<div class="view"><button class="back" data-go="${p.id}"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"/></svg>${esc(p.title.split(':')[0])}</button>
- <div class="dhead">${icon('doc')}<div><span class="tag star">مادة الجلسة</span><h1>نقاط الحديث</h1></div></div>
+ <div class="dhead">${icon(m.ic||'doc')}<div><span class="tag star">${m.tag||'مادة الجلسة'}</span><h1>${m.h1||'نقاط الحديث'}</h1></div></div>
  ${m.head}${m.body.map(b=>`<div class="sec en"><h2>${b[0]}</h2>${b[1]}</div>`).join('')}</div>`;
 }
 function sessions(){
